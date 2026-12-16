@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:stable
+          ports:
+            - containerPort: 80
+            - containerPort: 443
+          readinessProbe:
+            httpGet: { path: /healthz, port: 443, scheme: HTTPS }
+          volumeMounts:
+            - { name: tls,  mountPath: /etc/nginx/tls, readOnly: true }
+            - { name: conf, mountPath: /etc/nginx/conf.d }
+            - { name: html, mountPath: /usr/share/nginx/html }
+      volumes:
+        - name: tls
+          secret: { secretName: web-tls }
+        - name: conf
+          configMap: { name: web-nginx-conf }
+        - name: html
+          configMap: { name: web-html }

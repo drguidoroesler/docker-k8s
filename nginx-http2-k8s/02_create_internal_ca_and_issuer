@@ -1,0 +1,2 @@
+kubectl apply -f ca.yaml
+kubectl get clusterissuer          # both READY = True

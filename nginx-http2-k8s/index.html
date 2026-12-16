@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello from nginx</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      min-width: 320px;
+    }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 0.4rem 0; }
+    td:first-child { color: #666; padding-right: 1.5rem; }
+    td:last-child { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello from nginx</h1>
+    <table>
+      <tr><td>Hostname</td><td><!--# echo var="hostname" --></td></tr>
+      <tr><td>nginx version</td><td><!--# echo var="nginx_version" --></td></tr>
+      <tr><td>Server address</td><td><!--# echo var="server_addr" --></td></tr>
+      <tr><td>Time</td><td><!--# config timefmt="%Y-%m-%d %H:%M:%S %Z" --><!--# echo var="date_local" --></td></tr>
+    </table>
+    <h2 style="font-size: 1.1rem; margin: 1.5rem 0 0.5rem; color: #444;">Request</h2>
+    <table>
+      <tr><td>Protocol</td><td><!--# echo var="server_protocol" --></td></tr>
+      <tr><td>TLS version</td><td><!--# echo var="ssl_protocol" --></td></tr>
+      <tr><td>TLS cipher</td><td><!--# echo var="ssl_cipher" --></td></tr>
+      <tr><td>SNI name</td><td><!--# echo var="ssl_server_name" --></td></tr>
+      <tr><td>Host header</td><td><!--# echo var="host" --></td></tr>
+      <tr><td>Connecting IP</td><td><!--# echo var="remote_addr" --></td></tr>
+      <tr><td>Real client IP</td><td><!--# echo var="http_x_forwarded_for" --></td></tr>
+      <tr><td>Request ID</td><td><!--# echo var="request_id" --></td></tr>
+      <tr><td>Worker PID</td><td><!--# echo var="pid" --></td></tr>
+      <tr><td>Requests on connection</td><td><!--# echo var="connection_requests" --></td></tr>
+    </table>
+  </div>
+</body>
+</html>
+
