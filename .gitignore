@@ -4,3 +4,4 @@
 data/
 *.tar
 *.log
+nginx-http2-docker/log/
